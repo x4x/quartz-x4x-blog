@@ -62,6 +62,10 @@ Further training of an existing model on more targeted examples. This changes th
 
 LoRA is a memory-efficient fine-tuning technique. instead of updating all the weights of a pretrained model just some selected laiers are trained. The LoRA can then be added to give a base model (it was made for!) additonal knolage or functionality.
 
+#### Neuron / Activation Steering
+Neuron Steering changes a model's behavior by editing its internal state (activations) while it running. A steering vector is usually built by comparing activations from examples that show a certen behavior. Alternatively, single neurons can be nudged directly.
+The vector or nudge is applayed to the chosen layer during inference with a dose(strength) to incrise or decrise the behaviore. It is cheap and reversible, but less reliable than fine-tuning.
+
 #### Continued Pretraining (CPT)
 
 Continued pretraining means training an existing pretrained model further on additional raw data, using the same learning objective as its original pretraining—usually next-token prediction for generative LLMs. It can adapt the model to a specialized domain, such as law, math, or code. Unlike supervised fine-tuning, it does not require curated question-and-answer examples.
